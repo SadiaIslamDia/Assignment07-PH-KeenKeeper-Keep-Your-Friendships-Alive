@@ -157,7 +157,7 @@ export default function FriendDetails() {
               <p className="text-[30px] font-semibold text-[#244d3f] leading-tight">
                 {friend.next_due_date}
               </p>
-              <p className="text-lg text-[#64748b] mt-2">Next Due Date</p>
+              <p className="text-lg text-[#64748b] mt-2">Next Due</p>
             </div>
           </div>
 

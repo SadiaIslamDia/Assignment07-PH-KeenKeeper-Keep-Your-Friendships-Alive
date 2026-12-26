@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiSearch, FiClock } from 'react-icons/fi';
+import { FiClock } from 'react-icons/fi';
 import { useApp } from '../context/AppContext';
 
 // Map interaction type to its corresponding icon asset
@@ -13,26 +13,12 @@ function getInteractionIcon(type) {
 export default function Timeline() {
   const { timeline } = useApp();
   const [filterType, setFilterType] = useState('All');
-  const [sortOrder, setSortOrder] = useState('newest');
-  const [searchQuery, setSearchQuery] = useState('');
 
-  // Filter by interaction type and search query, then sort by date
-  const filteredEntries = timeline
-    .filter((entry) => {
-      if (filterType !== 'All' && entry.type !== filterType) return false;
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matchesName = entry.friendName.toLowerCase().includes(q);
-        const matchesType = entry.type.toLowerCase().includes(q);
-        return matchesName || matchesType;
-      }
-      return true;
-    })
-    .sort((a, b) => {
-      const timeA = new Date(a.timestamp).getTime();
-      const timeB = new Date(b.timestamp).getTime();
-      return sortOrder === 'newest' ? timeB - timeA : timeA - timeB;
-    });
+  // Filter entries by Call, Text, or Video
+  const filteredEntries = timeline.filter((entry) => {
+    if (filterType !== 'All' && entry.type !== filterType) return false;
+    return true;
+  });
 
   return (
     <section className="max-w-[1110px] mx-auto px-4 sm:px-6 lg:px-0 py-12 sm:py-20">
@@ -41,43 +27,19 @@ export default function Timeline() {
         Timeline
       </h1>
 
-      {/* Filter, Sort & Search Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 mb-6">
-        {/* Filter by Type */}
+      {/* Filter dropdown matching Figma */}
+      <div className="mt-6 mb-6">
         <select
           value={filterType}
           onChange={(e) => setFilterType(e.target.value)}
           aria-label="Filter timeline"
-          className="bg-white border border-[#e9e9e9] rounded-lg px-4 py-3.5 text-base text-[#64748b] focus:outline-none focus:border-[#244d3f]"
+          className="w-full sm:w-[347px] bg-white border border-[#e9e9e9] rounded-lg px-4 py-3.5 text-lg text-[#64748b] focus:outline-none focus:border-[#244d3f]"
         >
-          <option value="All">Filter timeline (All)</option>
+          <option value="All">Filter timeline</option>
           <option value="Call">Call</option>
           <option value="Text">Text</option>
           <option value="Video">Video</option>
         </select>
-
-        {/* Sort by Date */}
-        <select
-          value={sortOrder}
-          onChange={(e) => setSortOrder(e.target.value)}
-          aria-label="Sort timeline"
-          className="bg-white border border-[#e9e9e9] rounded-lg px-4 py-3.5 text-base text-[#64748b] focus:outline-none focus:border-[#244d3f]"
-        >
-          <option value="newest">Sort: Newest First</option>
-          <option value="oldest">Sort: Oldest First</option>
-        </select>
-
-        {/* Search by Friend Name or Type */}
-        <div className="relative">
-          <FiSearch className="w-5 h-5 text-[#64748b] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search friend or type..."
-            className="w-full bg-white border border-[#e9e9e9] rounded-lg pl-11 pr-4 py-3.5 text-base text-[#1f2937] placeholder:text-[#64748b] focus:outline-none focus:border-[#244d3f]"
-          />
-        </div>
       </div>
 
       {/* Timeline Entries or Empty State */}
@@ -92,7 +54,7 @@ export default function Timeline() {
           <p className="text-[#64748b] mt-2 max-w-md mx-auto">
             {timeline.length === 0
               ? 'Open any friend card on the Home page and use Quick Check-In (Call, Text, or Video) to log your first interaction.'
-              : 'Try clearing your search or switching the filter to see more entries.'}
+              : 'Try switching the filter to see more entries.'}
           </p>
           {timeline.length === 0 && (
             <Link

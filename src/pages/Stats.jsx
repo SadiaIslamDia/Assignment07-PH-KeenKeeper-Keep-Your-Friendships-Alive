@@ -75,7 +75,7 @@ export default function Stats() {
                     style={{ backgroundColor: item.color }}
                   />
                   <span className="text-sm text-[#64748b]">
-                    {item.name} ({item.value})
+                    {item.name}
                   </span>
                 </div>
               ))}
