@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Emma Wilson",
+    "picture": "https://randomuser.me/api/portraits/women/44.jpg",
+    "email": "emma.wilson@example.com",
+    "days_since_contact": 62,
+    "status": "overdue",
+    "tags": ["family", "mentor"],
+    "bio": "Former colleague, great mentor who always shares thoughtful career advice.",
+    "goal": 30,
+    "next_due_date": "Feb 27, 2026"
+  },
+  {
+    "id": 2,
+    "name": "David Kim",
+    "picture": "https://randomuser.me/api/portraits/men/32.jpg",
+    "email": "david.kim@example.com",
+    "days_since_contact": 26,
+    "status": "almost due",
+    "tags": ["work"],
+    "bio": "Product designer from my first job. Always up for weekend coffee and design chats.",
+    "goal": 30,
+    "next_due_date": "Apr 02, 2026"
+  },
+  {
+    "id": 3,
+    "name": "Sarah Chen",
+    "picture": "https://randomuser.me/api/portraits/women/68.jpg",
+    "email": "sarah.chen@example.com",
+    "days_since_contact": 5,
+    "status": "on-track",
+    "tags": ["college", "close friend"],
+    "bio": "College roommate and marathon buddy. Loves trying new neighborhood bakeries.",
+    "goal": 14,
+    "next_due_date": "Apr 09, 2026"
+  },
+  {
+    "id": 4,
+    "name": "Marcus Johnson",
+    "picture": "https://randomuser.me/api/portraits/men/45.jpg",
+    "email": "marcus.j@example.com",
+    "days_since_contact": 41,
+    "status": "overdue",
+    "tags": ["college"],
+    "bio": "Study group partner from university. Now working in renewable energy.",
+    "goal": 21,
+    "next_due_date": "Mar 10, 2026"
+  },
+  {
+    "id": 5,
+    "name": "Aisha Patel",
+    "picture": "https://randomuser.me/api/portraits/women/26.jpg",
+    "email": "aisha.patel@example.com",
+    "days_since_contact": 10,
+    "status": "on-track",
+    "tags": ["book club", "close friend"],
+    "bio": "Co-founder of our monthly book club and biggest sci-fi fan I know.",
+    "goal": 21,
+    "next_due_date": "Apr 11, 2026"
+  },
+  {
+    "id": 6,
+    "name": "Tom Baker",
+    "picture": "https://randomuser.me/api/portraits/men/22.jpg",
+    "email": "tom.baker@example.com",
+    "days_since_contact": 19,
+    "status": "almost due",
+    "tags": ["hiking"],
+    "bio": "Weekend trail partner who knows every scenic overlook in the valley.",
+    "goal": 21,
+    "next_due_date": "Apr 01, 2026"
+  },
+  {
+    "id": 7,
+    "name": "Olivia Martinez",
+    "picture": "https://randomuser.me/api/portraits/women/17.jpg",
+    "email": "olivia.m@example.com",
+    "days_since_contact": 7,
+    "status": "on-track",
+    "tags": ["neighborhood"],
+    "bio": "Neighbor down the street who always shares fresh sourdough and garden tips.",
+    "goal": 14,
+    "next_due_date": "Apr 06, 2026"
+  },
+  {
+    "id": 8,
+    "name": "Lisa Nakamura",
+    "picture": "https://randomuser.me/api/portraits/women/52.jpg",
+    "email": "lisa.nakamura@example.com",
+    "days_since_contact": 38,
+    "status": "overdue",
+    "tags": ["work", "travel"],
+    "bio": "Former teammate who moved abroad. Always has the best travel stories.",
+    "goal": 30,
+    "next_due_date": "Mar 18, 2026"
+  }
+]
